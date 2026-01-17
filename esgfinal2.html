@@ -1,0 +1,1565 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comparative ESG Analysis - Final Report</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.0.0"></script>
+
+    <!-- Plotly.js -->
+    <script src="https://cdn.plot.ly/plotly-2.27.0.min.js"></script>
+
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            /* Company Colors - Kept distinct for identification */
+            --dr-reddy: #E31837;
+            --cipla: #00A3E0;
+            --sun-pharma: #FF6B35;
+
+            /* Theme Colors - Professional Green Scheme */
+            --primary: #1B5E20;
+            /* Deep Forest Green */
+            --secondary: #2E7D32;
+            /* Standard Green */
+            --accent: #4CAF50;
+            /* Lighter Green Accent */
+            --light-bg: #E8F5E9;
+            /* Very light green bg for sections */
+            --benchmark: #00C853;
+
+            /* Report Styling */
+            --text: #1F2937;
+            --text-light: #6B7280;
+            --bg-paper: #ffffff;
+            --border-color: #E5E7EB;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #525659;
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4 {
+            font-family: 'Playfair Display', serif;
+            color: var(--primary);
+        }
+
+        /* Paper Layout */
+        .paper-page {
+            background-color: var(--bg-paper);
+            width: 210mm;
+            min-height: 297mm;
+            margin: 40px auto;
+            padding: 2.54cm;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .content-block {
+            display: block;
+        }
+
+        .content-body p {
+            text-align: justify;
+            margin-bottom: 1.2rem;
+            font-size: 10pt;
+        }
+
+        /* Header Styling */
+        .report-header {
+            border-bottom: 3px solid var(--primary);
+            padding-bottom: 1.5rem;
+            margin-bottom: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+
+        .running-header {
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 1rem;
+            margin-bottom: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            color: var(--text-light);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            border-left: 6px solid var(--secondary);
+            padding-left: 1rem;
+            margin-top: 2rem;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(90deg, var(--light-bg) 0%, transparent 100%);
+            padding-top: 0.5rem;
+            padding-bottom: 0.5rem;
+            color: var(--primary);
+            page-break-after: avoid;
+        }
+
+        .subsection-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--secondary);
+            margin-top: 1.5rem;
+            margin-bottom: 1rem;
+            border-bottom: 2px solid var(--light-bg);
+            padding-bottom: 0.25rem;
+        }
+
+        /* Professional Tables */
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin: 1.5rem 0;
+            font-size: 0.85rem;
+            page-break-inside: avoid;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        th {
+            background-color: var(--primary);
+            color: white;
+            text-align: left;
+            padding: 1rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            font-size: 0.75rem;
+        }
+
+        td {
+            border-bottom: 1px solid var(--border-color);
+            padding: 0.85rem 1rem;
+            vertical-align: top;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:nth-child(even) {
+            background-color: #F9FAFB;
+        }
+
+        tr:hover {
+            background-color: var(--light-bg);
+        }
+
+        /* KPI Cards for Advanced Section */
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .kpi-card {
+            border: 1px solid var(--border-color);
+            border-left: 4px solid var(--accent);
+            padding: 1rem;
+            border-radius: 4px;
+            background-color: #fff;
+        }
+
+        .kpi-title {
+            font-weight: 700;
+            color: var(--primary);
+            font-size: 0.95rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .kpi-meta {
+            font-size: 0.8rem;
+            color: var(--text-light);
+            font-family: monospace;
+            background: #f3f4f6;
+            padding: 2px 6px;
+            border-radius: 4px;
+            display: inline-block;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Charts */
+        .chart-wrapper {
+            margin: 2rem 0;
+            padding: 1.5rem;
+            background: #fff;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+            page-break-inside: avoid;
+        }
+
+        .chart-caption {
+            text-align: center;
+            font-size: 0.85rem;
+            color: var(--text-light);
+            margin-top: 1rem;
+            font-style: italic;
+            font-weight: 500;
+        }
+
+        /* Legend for Colors */
+        .color-legend {
+            display: flex;
+            gap: 15px;
+            font-size: 0.8rem;
+            margin-bottom: 1rem;
+            justify-content: flex-end;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+        }
+
+        /* Print Optimization */
+        @media print {
+            body {
+                background-color: white;
+            }
+
+            .paper-page {
+                box-shadow: none;
+                margin: 0;
+                width: 100%;
+                max-width: 100%;
+                page-break-after: always;
+                min-height: auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- COVER PAGE -->
+    <div class="paper-page justify-center items-center text-center">
+
+        <!-- Top Border -->
+        <div class="absolute top-0 left-0 w-full h-4 bg-[var(--primary)]"></div>
+
+        <div class="flex-grow flex flex-col justify-center items-center w-full max-w-3xl">
+
+            <!-- Logo Section -->
+            <div class="mb-12">
+                <img src="/Users/karanshupratimdas/Downloads/Tisslogo.png" alt="TISS Logo"
+                    class="h-32 mx-auto object-contain"
+                    onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+                <div
+                    style="display:none; font-family: 'Playfair Display', serif; font-size: 48px; font-weight: bold; color: var(--primary);">
+                    TISS
+                </div>
+            </div>
+
+            <!-- Title Section -->
+            <div class="mb-16">
+                <h1 class="text-5xl font-bold text-[var(--primary)] leading-tight mb-6">
+                    Comparative Sustainability Analysis
+                </h1>
+                <h2 class="text-2xl text-gray-500 font-medium font-sans">
+                    Indian Pharmaceutical Sector (NIC 210)
+                </h2>
+
+                <!-- Decorative Line -->
+                <div class="w-24 h-1 bg-[var(--accent)] mx-auto mt-10 mb-6"></div>
+
+                <p class="text-[var(--primary)] font-bold tracking-widest uppercase text-xs">
+                    Based on BRSR Core Disclosures FY 2023-24
+                </p>
+            </div>
+
+            <!-- Student Info Section -->
+            <div class="w-full mt-8 border-t border-gray-100 pt-10">
+                <div class="grid grid-cols-2 gap-8 text-left max-w-xl mx-auto">
+                    <div>
+                        <p class="text-[10px] text-gray-400 uppercase tracking-widest font-bold mb-2">Submitted By</p>
+                        <p class="text-xl font-bold text-[var(--primary)]">Karanshu</p>
+                        <p class="text-sm text-gray-500 mt-1">Roll No: M2023BSASS019</p>
+                    </div>
+                    <div class="text-right">
+                        <p class="text-[10px] text-gray-400 uppercase tracking-widest font-bold mb-2">Subject Details
+                        </p>
+                        <p class="text-sm text-gray-800 font-medium">Sustainability Reporting & ESG</p>
+                        <p class="text-sm text-gray-500 mt-1">17th January 2026</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Bottom Border -->
+        <div class="absolute bottom-0 left-0 w-full h-4 bg-[var(--primary)]"></div>
+    </div>
+
+    <!-- PAGE 1: Executive Summary -->
+    <div class="paper-page">
+        <div class="running-header">
+            <span style="color:var(--primary); font-weight:600;">Comparative Sustainability Analysis</span>
+            <!-- Page Number Removed -->
+        </div>
+
+        <div class="content-body">
+            <div class="section-title mt-0">Executive Summary</div>
+            <p>
+                The selection of these three environmental parameters is grounded in SEBI's BRSR Core framework, which
+                distinguishes between "essential" and "leadership" indicators within Principle 6 (Environment). This
+                study focuses exclusively on quantifiable environmental attributes where disclosure quality permits
+                meaningful inter-firm comparison. The BRSR Core Annexure 1 identifies nine environmental parameters
+                under the "Essential Indicators" category, of which GHG emissions, water consumption, and waste
+                management represent the most materially significant environmental dependencies for pharmaceutical
+                manufacturing operations.
+            </p>
+            <p>
+                The analytical approach adopted in this report explicitly recognizes the limitations inherent in
+                cross-temporal comparison, particularly the three-year gap between Cipla's FY 2021-22 disclosure and the
+                FY 2023-24 reports from Dr. Reddy's and Sun Pharma. However, this temporal disparity is methodologically
+                acceptable given that the study prioritizes structural performance patterns over year-on-year
+                volatility. The BRSR Core framework's emphasis on intensity metrics rather than absolute values further
+                mitigates the impact of this temporal misalignment, as revenue-normalized indicators are designed to
+                remain comparable across business cycles.
+            </p>
+            <p>
+                The GHG emission intensity findings reveal a critical divergence in decarbonization maturity across the
+                three firms. Cipla's achievement of 1.00 tCO2e/ Mn demonstrates that pharmaceutical operations can align
+                with the Science-Based Targets initiative's 1.5°C pathway without compromising operational scale. This
+                performance is particularly significant given that Cipla operates across multiple therapeutic segments
+                requiring diverse manufacturing processes. Dr. Reddy's trajectory toward 1.09 tCO2e/ Mn validates the
+                feasibility of rapid emissions reduction through renewable energy integration, having achieved a 14%
+                year-on-year reduction through strategic investments in solar power and biomass substitution. Sun
+                Pharma's position at 1.71 tCO2e/ Mn, while exceeding the benchmark, must be contextualized within the
+                company's manufacturing footprint, which includes several legacy facilities acquired through mergers
+                that have not yet undergone energy efficiency retrofits.
+            </p>
+            <p>
+                Water consumption intensity emerges as the most challenging environmental parameter across all three
+                firms, with only Dr. Reddy's narrowly meeting the 7.0 KL/ Mn threshold. This sector-wide difficulty
+                reflects the fundamental chemistry of pharmaceutical manufacturing, where water serves multiple critical
+                roles: as a solvent in API synthesis, as a heat transfer medium in reactor cooling systems, and as a
+                cleaning agent for equipment validation between production batches. The BRSR Core framework's inclusion
+                of water consumption as an "essential indicator" acknowledges that pharmaceutical facilities are
+                frequently located in water-stressed regions of India, including the Hyderabad API cluster and the Baddi
+                formulation belt, where industrial water withdrawal competes with agricultural and domestic needs.
+            </p>
+            <p>
+                The hazardous waste co-processing parameter serves as a proxy for circular economy maturity, measuring
+                the percentage of hazardous pharmaceutical waste that is recovered for value rather than disposed
+                through incineration or landfilling. Dr. Reddy's achievement of 99% co-processing represents a paradigm
+                shift from waste management to resource recovery, aligning with the BRSR Core's "Embracing Circularity"
+                attribute under Principle 6. The company's model of segregating high-calorific solvent waste and
+                supplying it to cement kilns as alternative fuel transforms a liability into an asset, reducing both
+                disposal costs and the cement industry's reliance on fossil fuels. Cipla's 84% recovery rate, while
+                falling short of the leadership threshold, still positions the company well above the pharmaceutical
+                sector average and demonstrates significant progress toward zero-landfill operations.
+            </p>
+        </div>
+    </div>
+
+    <!-- PAGE 2: Introduction & Methodology -->
+    <div class="paper-page">
+        <div class="running-header">
+            <span style="color:var(--primary); font-weight:600;">Comparative Sustainability Analysis</span>
+            <!-- Page Number Removed -->
+        </div>
+
+        <div class="content-body">
+            <div class="section-title mt-0">1. Introduction</div>
+            <p>
+                The Indian pharmaceutical industry, globally recognized as the "Pharmacy of the World," stands at a
+                critical juncture where financial performance is inextricably linked to environmental stewardship and
+                social equity. With the Securities and Exchange Board of India (SEBI) mandating Business Responsibility
+                and Sustainability Reporting (BRSR), listed entities are now accountable for quantitative disclosures
+                that reflect their adherence to the National Guidelines on Responsible Business Conduct (NGRBC).
+            </p>
+            <p>
+                The BRSR framework, introduced through SEBI's circular dated May 5, 2021, represents India's most
+                comprehensive attempt to standardize sustainability disclosure for listed entities. Building upon the
+                earlier Business Responsibility Report (BRR) format, BRSR incorporates the nine principles of the
+                National Guidelines on Responsible Business Conduct (NGRBC) while introducing quantitative "essential
+                indicators" and aspirational "leadership indicators" across environmental, social, and governance
+                dimensions. The framework's design reflects a deliberate shift from narrative-based sustainability
+                reporting toward data-driven accountability, enabling investors, regulators, and civil society to
+                conduct meaningful performance benchmarking.
+            </p>
+            <p>
+                This report presents a rigorous comparative analysis of three sector majors: <strong>Dr. Reddy’s
+                    Laboratories</strong>, <strong>Cipla Limited</strong>, and <strong>Sun Pharmaceutical
+                    Industries</strong>. The analysis focuses on critical ESG attributes—ranging from Greenhouse Gas
+                (GHG) intensity to gender diversity—to benchmark performance against industry standards and identify the
+                current sustainability frontier.
+            </p>
+            <p>
+                The pharmaceutical sector's environmental footprint is particularly acute due to the chemical complexity
+                of drug manufacturing. Active Pharmaceutical Ingredient (API) production involves multi-step chemical
+                synthesis requiring high temperatures, pressures, and specialized catalysts, resulting in energy
+                consumption intensities significantly higher than formulation-only facilities. Additionally, the
+                stringent regulatory requirements for pharmaceutical manufacturing under Good Manufacturing Practice
+                (GMP) standards necessitate frequent equipment cleaning and validation, driving water consumption beyond
+                levels typical for other manufacturing sectors. The hazardous waste challenge is equally distinctive, as
+                pharmaceutical waste streams contain residual APIs, organic solvents, and heavy metal catalysts that
+                require specialized treatment protocols under India's Hazardous and Other Wastes (Management and
+                Transboundary Movement) Rules, 2016.
+            </p>
+            <p>
+                The temporal scope of this analysis requires explicit acknowledgment of a critical methodological
+                constraint: the three-year gap between Cipla's FY 2021-22 data and the FY 2023-24 disclosures from Dr.
+                Reddy's and Sun Pharma. This disparity arises from differences in data availability and disclosure
+                completeness across company BRSR reports. While ideally all three firms would be evaluated using the
+                same reporting year, the BRSR framework's nascent stage means that disclosure quality varies
+                significantly across firms and reporting cycles. Cipla's FY 2021-22 BRSR was selected because it
+                provides the most complete and granular environmental data among the company's available disclosures,
+                particularly for renewable energy adoption and waste co-processing metrics. The decision to proceed with
+                this temporal misalignment is justified by the study's focus on structural performance patterns and
+                intensity metrics, which are designed to remain comparable across business cycles and revenue
+                fluctuations.
+            </p>
+            <p>
+                The choice to focus exclusively on environmental parameters, rather than incorporating social or
+                governance indicators, reflects both the materiality assessment specific to pharmaceutical manufacturing
+                and the data availability constraints within current BRSR disclosures. Environmental impacts represent
+                the most quantifiable and directly measurable aspect of pharmaceutical sustainability performance, with
+                clear linkages to regulatory compliance, operational efficiency, and stakeholder expectations. Social
+                parameters such as employee safety, community health impacts, and access to medicines, while critically
+                important, often involve qualitative assessments and company-specific definitions that complicate
+                inter-firm comparison. Governance parameters, including board diversity and anti-corruption mechanisms,
+                are better suited to binary compliance assessments rather than the continuous performance benchmarking
+                approach adopted in this study.
+            </p>
+
+            <!-- KPI SUMMARY SECTION – INSERT AFTER INTRODUCTION -->
+            <div class="my-8 grid grid-cols-1 md:grid-cols-3 gap-6 page-break-inside-avoid">
+                <!-- Card 1 -->
+                <div
+                    class="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden relative group hover:shadow-md transition-shadow duration-300">
+                    <div class="h-1 w-full bg-[var(--dr-reddy)] absolute top-0 left-0"></div>
+                    <div class="p-6">
+                        <h5 class="text-xs font-bold text-gray-500 uppercase tracking-wider mb-2">LOWEST CARBON
+                            INTENSITY</h5>
+                        <div class="flex items-baseline gap-2 mb-2">
+                            <span class="text-3xl font-bold text-gray-900">1.10</span>
+                            <span class="text-xs font-medium text-gray-500">tCO2e / ₹ Million Revenue</span>
+                        </div>
+                        <div class="flex items-center mt-3">
+                            <span
+                                class="inline-flex items-center px-2 py-1 rounded text-[10px] font-bold bg-red-50 text-[var(--dr-reddy)] uppercase tracking-wide border border-red-100">
+                                LEADER: Dr. Reddy’s
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div
+                    class="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden relative group hover:shadow-md transition-shadow duration-300">
+                    <div class="h-1 w-full bg-[var(--dr-reddy)] absolute top-0 left-0"></div>
+                    <div class="p-6">
+                        <h5 class="text-xs font-bold text-gray-500 uppercase tracking-wider mb-2">HIGHEST RENEWABLE
+                            ENERGY</h5>
+                        <div class="flex items-baseline gap-2 mb-2">
+                            <span class="text-3xl font-bold text-gray-900">48%</span>
+                            <span class="text-xs font-medium text-gray-500">Share of Total Consumption</span>
+                        </div>
+                        <div class="flex items-center mt-3">
+                            <span
+                                class="inline-flex items-center px-2 py-1 rounded text-[10px] font-bold bg-red-50 text-[var(--dr-reddy)] uppercase tracking-wide border border-red-100">
+                                LEADER: Dr. Reddy’s
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div
+                    class="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden relative group hover:shadow-md transition-shadow duration-300">
+                    <div class="h-1 w-full bg-[var(--sun-pharma)] absolute top-0 left-0"></div>
+                    <div class="p-6">
+                        <h5 class="text-xs font-bold text-gray-500 uppercase tracking-wider mb-2">BEST SAFETY RECORD
+                        </h5>
+                        <div class="flex items-baseline gap-2 mb-2">
+                            <span class="text-3xl font-bold text-gray-900">0.11</span>
+                            <span class="text-xs font-medium text-gray-500">LTIFR (Lost Time Injury Rate)</span>
+                        </div>
+                        <div class="flex items-center mt-3">
+                            <span
+                                class="inline-flex items-center px-2 py-1 rounded text-[10px] font-bold bg-orange-50 text-[var(--sun-pharma)] uppercase tracking-wide border border-orange-100">
+                                LEADER: Sun Pharma
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-title">2. Methodology</div>
+            <p>
+                The methodology adopted for this analysis is rooted in data transparency and comparability. To ensure a
+                fair assessment of companies with varying market capitalizations, all absolute environmental metrics
+                have been normalized against revenue. The methodological framework employed in this study is explicitly
+                anchored in the BRSR Core Attributes outlined in Annexure 1 of the SEBI BRSR reporting format. These
+                attributes represent the regulatory consensus on which sustainability parameters are both materially
+                significant for business operations and feasibly measurable through standardized disclosure protocols.
+                The BRSR Core framework divides environmental performance into five core attributes under Principle 6:
+                (1) Energy Footprint and Transition to Renewables, (2) GHG Footprint, (3) Water Footprint, (4) Waste
+                Footprint, and (5) Embracing Circularity. This study selects one parameter from three of these
+                attributes, ensuring coverage across energy-related emissions, natural resource consumption, and waste
+                valorization.
+            </p>
+        </div>
+    </div>
+
+    <!-- PAGE 3: Methodology Continued -->
+    <div class="paper-page">
+        <div class="running-header">
+            <span style="color:var(--primary); font-weight:600;">Comparative Sustainability Analysis</span>
+            <!-- Page Number Removed -->
+        </div>
+        <div class="content-body">
+            <p>
+                The prioritization of intensity metrics over absolute values represents a deliberate methodological
+                choice to isolate operational efficiency from revenue growth effects. Absolute emission or consumption
+                values are heavily influenced by company size, market share, and production volumes, making direct
+                comparison between Sun Pharma (India's largest pharmaceutical company by revenue) and smaller firms
+                inherently unfair. Revenue normalization through intensity metrics ensures that performance comparisons
+                reflect genuine differences in operational efficiency, technology adoption, and management commitment
+                rather than mere scale differences. This approach aligns with the BRSR Core's emphasis on "intensity
+                metrics per unit of revenue" as the preferred disclosure format for environmental parameters.
+            </p>
+
+            <!-- Methodology Table 1 -->
+            <h4 class="font-bold text-sm mb-2 mt-4 text-[var(--primary)] uppercase tracking-wide">Table 2.1: Data
+                Normalization & Integrity Framework</h4>
+            <table>
+                <thead>
+                    <tr>
+                        <th width="30%">Component</th>
+                        <th>Rationale & Approach</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="font-semibold text-[var(--primary)]">Normalization Denominator</td>
+                        <td><strong>Revenue from Operations (INR Million):</strong> Chosen over physical output
+                            (tonnage) because pharmaceutical products vary drastically in value-to-weight ratios (e.g.,
+                            biologics vs. bulk APIs). Revenue-based intensity offers a standardized efficiency metric.
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="font-semibold text-[var(--primary)]">Temporal Scope</td>
+                        <td><strong>FY 2023-24 (Primary):</strong> Used for Dr. Reddy's and Sun Pharma. <strong>FY
+                                2021-22 (Proxy):</strong> Used for Cipla where FY24 data was unavailable, acknowledging
+                            this as a limitation in comparative lag.</td>
+                    </tr>
+                    <tr>
+                        <td class="font-semibold text-[var(--primary)]">Boundary</td>
+                        <td><strong>Consolidated Operations:</strong> Analysis covers global manufacturing and R&D
+                            footprints, not just registered office jurisdictions, ensuring capture of total
+                            environmental impact.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <p>
+                The selection of GHG Emission Intensity as the primary environmental parameter reflects its status as
+                the most universally comparable sustainability metric across industries and geographies. Greenhouse gas
+                emissions serve as a composite indicator of energy efficiency, fuel mix choices, and renewable energy
+                adoption, making it a comprehensive measure of climate change mitigation efforts. The BRSR Core
+                framework mandates disclosure of Scope 1 (direct emissions from company-owned sources) and Scope 2
+                (indirect emissions from purchased electricity) under the "GHG Footprint" attribute, providing
+                standardized calculation methodologies based on the GHG Protocol Corporate Standard. The choice to
+                express emissions intensity per million rupees of revenue, rather than per unit of production, reflects
+                the diversity of pharmaceutical product portfolios across the three firms, where production volume
+                metrics would be incomparable between API manufacturers, formulation specialists, and vertically
+                integrated companies.
+            </p>
+            <p>
+                Water Consumption Intensity is selected as the second parameter due to its acute materiality in the
+                Indian pharmaceutical sector's operating context. India's pharmaceutical manufacturing clusters are
+                disproportionately located in water-stressed regions, with the Hyderabad API belt operating in areas
+                classified as "high water stress" by the World Resources Institute's Aqueduct Water Risk Atlas. The BRSR
+                Core framework's inclusion of water consumption as an essential indicator under the "Water Footprint"
+                attribute acknowledges this contextual materiality. Water intensity metrics capture not only absolute
+                consumption volumes but also the effectiveness of water recycling systems, cooling tower efficiency, and
+                process optimization initiatives. The benchmark of 7.0 KL per million rupees of revenue is derived from
+                the best-in-class performance observed in Zero Liquid Discharge (ZLD) compliant facilities, where
+                wastewater recycling rates exceed 95%.
+            </p>
+            <p>
+                The Hazardous Waste Co-processing Rate parameter is selected to evaluate the pharmaceutical sector's
+                transition toward circular economy principles. The BRSR Core's "Embracing Circularity" attribute
+                explicitly measures the percentage of waste that is "recovered, recycled, or reused" rather than
+                disposed through landfilling or incineration. In the pharmaceutical context, co-processing refers
+                specifically to the use of high-calorific hazardous waste solvents as alternative fuel in cement kilns,
+                a practice that has gained regulatory acceptance under India's waste management hierarchy. This
+                parameter captures whether firms treat hazardous waste as a disposal liability or as a resource that can
+                be valorized through industrial symbiosis partnerships. The 90% co-processing benchmark represents the
+                threshold beyond which a facility can credibly claim "near-zero landfill" status, aligning with global
+                circular economy best practices.
+            </p>
+
+            <!-- Methodology Table 2 -->
+            <h4 class="font-bold text-sm mb-2 mt-4 text-[var(--primary)] uppercase tracking-wide">Table 2.2: BRSR to
+                Global Standards Mapping</h4>
+            <table>
+                <thead>
+                    <tr>
+                        <th width="25%">BRSR Attribute</th>
+                        <th width="25%">GRI Standard</th>
+                        <th>Strategic Relevance</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="font-semibold text-[var(--primary)]">GHG Footprint</td>
+                        <td>GRI 305: Emissions</td>
+                        <td>Critical for evaluating transition risk and alignment with India's Net Zero 2070 goals.</td>
+                    </tr>
+                    <tr>
+                        <td class="font-semibold text-[var(--primary)]">Water Footprint</td>
+                        <td>GRI 303: Water</td>
+                        <td>Material issue due to high solvent usage and operations in water-stressed zones (e.g.,
+                            Hyderabad, Baddi).</td>
+                    </tr>
+                    <tr>
+                        <td class="font-semibold text-[var(--primary)]">Gender Diversity</td>
+                        <td>GRI 405: Diversity</td>
+                        <td>Indicator of inclusive growth and access to diverse talent pools in STEM.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- PAGE 4: Methodology End & Attribute 1 (GHG) -->
+    <div class="paper-page">
+        <div class="running-header">
+            <span style="color:var(--primary); font-weight:600;">Comparative Sustainability Analysis</span>
+            <!-- Page Number Removed -->
+        </div>
+        <div class="content-body">
+            <p>
+                The data extraction process for this study involved systematic review of the BRSR sections within each
+                company's annual report or integrated report, with particular focus on the "Principle 6: Environment"
+                disclosures. The BRSR format requires companies to report environmental data in three formats: absolute
+                values, intensity metrics per unit of revenue, and intensity metrics per unit of production. This study
+                prioritizes revenue-normalized intensity metrics to ensure comparability, as production volume metrics
+                are not comparable across firms with different product mixes. Where companies reported data in multiple
+                formats, cross-validation was performed to ensure internal consistency. In cases where BRSR disclosures
+                lacked sufficient granularity, supplementary data was extracted from the companies' standalone
+                sustainability reports or CDP (formerly Carbon Disclosure Project) submissions, though priority was
+                always given to BRSR-disclosed values to maintain methodological consistency.
+            </p>
+            <p>
+                The temporal misalignment between Cipla's FY 2021-22 data and the FY 2023-24 data from Dr. Reddy's and
+                Sun Pharma introduces a potential confounding variable that must be explicitly addressed. Over the
+                three-year period from FY 2021-22 to FY 2023-24, the Indian pharmaceutical sector experienced
+                significant regulatory changes, including stricter enforcement of plastic waste management rules and
+                increased scrutiny of effluent discharge from API manufacturing clusters. Additionally, energy markets
+                underwent substantial shifts, with solar power tariffs declining by approximately 20% and making
+                renewable energy economically competitive with coal-based grid power in several states. These contextual
+                changes suggest that Cipla's FY 2021-22 performance may understate the company's current capabilities,
+                as subsequent years likely saw further improvements in emissions intensity and waste recovery rates.
+                However, absent more recent granular data, the FY 2021-22 figures remain the best available proxy for
+                Cipla's structural performance capabilities.
+            </p>
+
+            <!-- Methodology Table 3 -->
+            <h4 class="font-bold text-sm mb-2 text-[var(--primary)] uppercase tracking-wide">Table 2.3: Scoring &
+                Benchmarking Logic</h4>
+            <table>
+                <thead>
+                    <tr>
+                        <th width="20%">Performance Tier</th>
+                        <th>Criteria Definition</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="font-semibold text-[var(--primary)]">Leader</td>
+                        <td>Performance exceeds peer average by >10% OR has set Science-Based Targets (SBTi) validated
+                            goals.</td>
+                    </tr>
+                    <tr>
+                        <td class="font-semibold text-[var(--primary)]">Contender</td>
+                        <td>Performance aligns within ±5% of the peer average; compliant with BRSR Core but lacks
+                            aggressive voluntary targets.</td>
+                    </tr>
+                    <tr>
+                        <td class="font-semibold text-[var(--primary)]">Laggard</td>
+                        <td>Performance trails peer average by >10% or lacks granular disclosure on specific core
+                            indicators (e.g., Scope 3).</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <p>
+                The GHG intensity benchmark of 1.5 tCO2e per million rupees of revenue is derived from a combination of
+                Science-Based Targets initiative (SBTi) pathway modeling and observed top-decile performance in the
+                global generic pharmaceutical sector. The SBTi's 1.5°C pathway, aligned with the Paris Agreement's most
+                ambitious climate goal, requires absolute emissions reductions of 4.2% per year for most manufacturing
+                sectors. When translated into intensity metrics and adjusted for India's revenue growth projections in
+                the pharmaceutical sector, this pathway corresponds to achieving approximately 1.5 tCO2e/ Mn by FY
+                2024-25. The benchmark also reflects observed performance among leading European generic manufacturers
+                that have achieved similar intensity levels through combinations of renewable energy procurement, energy
+                efficiency retrofits, and fuel switching from coal to natural gas or biomass. The choice of 1.5 as the
+                threshold, rather than a lower value, acknowledges the practical constraints facing Indian
+                manufacturers, including grid infrastructure limitations and the intermittency challenges of renewable
+                energy in certain manufacturing regions.
+            </p>
+            <p>
+                The water intensity benchmark of 7.0 KL per million rupees of revenue is anchored in the technical
+                performance capabilities of Zero Liquid Discharge (ZLD) systems mandated for pharmaceutical facilities
+                in critically polluted industrial areas. ZLD technologies, which involve multi-stage evaporation and
+                crystallization to recover all liquid effluents, enable water recycling rates of 95-98%, effectively
+                decoupling production growth from freshwater withdrawal. The benchmark value represents the observed
+                water intensity of facilities that have successfully implemented comprehensive ZLD systems combined with
+                optimized cooling tower operations using treated wastewater. The selection of 7.0 KL as the threshold,
+                rather than a lower value, acknowledges that certain pharmaceutical processes, particularly API
+                synthesis involving aqueous reactions, have irreducible water consumption requirements. The benchmark
+                thus represents "best available technology" performance rather than a theoretical minimum.
+            </p>
+            <p>
+                The hazardous waste co-processing benchmark of 90% is derived from the circular economy principle that
+                less than 10% of generated waste should require disposal through landfilling or incineration. This
+                threshold aligns with the Ellen MacArthur Foundation's definition of circular economy maturity, where
+                material loops are closed to the maximum extent technically and economically feasible. In the
+                pharmaceutical context, achieving 90% co-processing requires systematic segregation of waste streams
+                into categories amenable to different recovery pathways: high-calorific solvents for cement kiln
+                co-processing, metallic catalysts for precious metal recovery, and certain organic residues for
+                composting or biogas generation. The benchmark acknowledges that a small fraction of pharmaceutical
+                waste, particularly certain halogenated compounds and pharmaceutical residues requiring destruction at
+                high temperatures, may legitimately require incineration under current technology constraints.
+            </p>
+            <p>
+                The analytical limitations of this methodology must be explicitly acknowledged to ensure appropriate
+                interpretation of findings. First, the reliance on company-disclosed BRSR data assumes accuracy and
+                completeness of reporting, though the SEBI framework does not yet mandate third-party assurance for all
+                environmental parameters. While the framework is transitioning toward "reasonable assurance"
+                requirements for BRSR Core indicators, current disclosures remain largely self-reported. Second, the
+                intensity metric approach, while enabling size-adjusted comparison, can mask absolute environmental
+                impacts that may be significant from a societal perspective. A large company with moderate intensity can
+                have a larger absolute footprint than a small company with high intensity. Third, the study's focus on
+                three environmental parameters necessarily omits other potentially material issues, including
+                biodiversity impacts, air pollutant emissions beyond greenhouse gases, and microplastic contamination
+                from pharmaceutical packaging. These limitations suggest that the findings should be interpreted as a
+                partial rather than comprehensive assessment of environmental sustainability performance.
+            </p>
+        </div>
+    </div>
+
+    <!-- PAGE 5: Attribute 1: GHG Analysis -->
+    <div class="paper-page">
+        <div class="running-header">
+            <span style="color:var(--primary); font-weight:600;">Comparative Sustainability Analysis</span>
+            <!-- Page Number Removed -->
+        </div>
+        <div class="content-body">
+            <div class="section-title mt-0">3. Attribute Analysis</div>
+
+            <!-- Color Legend -->
+            <div class="color-legend">
+                <div class="legend-item">
+                    <div class="dot" style="background: #E31837;"></div> Dr. Reddy's
+                </div>
+                <div class="legend-item">
+                    <div class="dot" style="background: #00A3E0;"></div> Cipla
+                </div>
+                <div class="legend-item">
+                    <div class="dot" style="background: #FF6B35;"></div> Sun Pharma
+                </div>
+                <div class="legend-item">
+                    <div class="dot" style="background: #00C853;"></div> Benchmark
+                </div>
+            </div>
+
+            <h3 class="subsection-title">Attribute 1: GHG Emission Intensity</h3>
+            <p>
+                The GHG Emission Intensity parameter directly operationalizes the BRSR Core's "GHG Footprint" attribute
+                under Principle 6, which requires disclosure of total Scope 1 and Scope 2 emissions normalized by
+                revenue. This parameter serves as a composite indicator of energy strategy, capturing decisions across
+                fuel sourcing, renewable energy procurement, energy efficiency investments, and manufacturing process
+                optimization. In the pharmaceutical context, GHG emissions arise primarily from three sources: fuel
+                combustion in boilers and captive power plants (Scope 1), purchased grid electricity for reactor
+                operations and environmental controls (Scope 2), and refrigerant leakage from cold storage facilities
+                (also Scope 1). The intensity metric approach isolates operational decarbonization from the confounding
+                effects of revenue growth or market share expansion, enabling identification of genuine emissions
+                reduction trajectories.
+            </p>
+            <p>
+                The 1.5 tCO2e/ Mn benchmark represents a critical threshold that distinguishes between conventional
+                fossil fuel-dependent operations and those that have successfully integrated renewable energy and
+                efficiency measures. Achieving this intensity level typically requires at least 40-50% renewable energy
+                in the total energy mix, combined with systematic energy efficiency improvements reducing thermal energy
+                demand by 15-20% compared to baseline operations. The benchmark is deliberately set at a level that is
+                achievable using currently available technologies in the Indian context, including rooftop and
+                ground-mounted solar installations, open-access wind power purchase agreements, and biomass substitution
+                for coal or furnace oil in thermal processes. The alignment with Science-Based Targets initiative
+                pathways ensures that firms meeting this benchmark are on trajectory to support India's Nationally
+                Determined Contributions (NDC) under the Paris Agreement.
+            </p>
+            <p>
+                Cipla's sector-leading performance demonstrates that early adoption of renewable energy infrastructure
+                provides sustained competitive advantages in emissions intensity. The company's 45 MW captive solar
+                capacity, established between FY 2018-19 and FY 2020-21, represents a strategic infrastructure
+                investment that has locked in long-term emissions reduction benefits with minimal operational
+                expenditure. The biomass briquette substitution for furnace oil at multiple manufacturing sites reflects
+                an additional decarbonization pathway particularly relevant for process heating applications where
+                electrification may not be technically feasible. This fuel-switching strategy reduces both Scope 1
+                emissions and exposure to volatile fossil fuel prices. Cipla's achievement is particularly significant
+                given the company's broad product portfolio spanning respiratory therapies, oncology products, and
+                antiretrovirals, each requiring distinct manufacturing processes with different energy intensity
+                profiles.
+            </p>
+            <p>
+                Dr. Reddy's 14% year-on-year emissions reduction trajectory indicates an aggressive decarbonization
+                pathway that exceeds the 4.2% annual reduction rate required by Science-Based Targets for a 1.5°C
+                pathway. This accelerated reduction likely reflects a combination of new renewable energy capacity
+                additions and energy efficiency retrofits at legacy facilities. The company's focus on energy-intensive
+                API manufacturing units for renewable energy deployment demonstrates strategic prioritization, as API
+                synthesis typically accounts for 60-70% of total pharmaceutical energy consumption despite representing
+                a smaller proportion of revenue. The 48% renewable energy share in Dr. Reddy's energy mix positions the
+                company well above the Indian pharmaceutical sector average of approximately 25-30%, suggesting that
+                this performance level represents leadership rather than mere compliance.
+            </p>
+            <p>
+                Sun Pharma's current intensity of 1.71 tCO2e/ Mn, while exceeding the benchmark, must be contextualized
+                within the company's unique challenges as India's largest pharmaceutical company with an extensive
+                legacy manufacturing footprint. The company operates over 40 manufacturing facilities globally,
+                including several acquired through mergers with Ranbaxy Laboratories and other firms, where energy
+                infrastructure inherited from previous ownership may not align with contemporary sustainability
+                standards. The 14% gap from the benchmark, translating to approximately 0.21 tCO2e/ Mn, is technically
+                addressable through renewable energy adoption equivalent to approximately 20-25% of current grid
+                electricity consumption. Sun Pharma's existing strength in community-level environmental programs,
+                including its water positivity initiative, suggests institutional capacity for implementing systematic
+                decarbonization interventions once strategic prioritization is established.
+            </p>
+            <p>
+                The divergence in GHG performance across the three firms reveals that decarbonization maturity in the
+                Indian pharmaceutical sector is driven primarily by strategic choice rather than structural constraints.
+                All three companies operate in similar regulatory environments, access the same renewable energy
+                markets, and face comparable technical challenges in pharmaceutical manufacturing. The performance gap
+                between Cipla (1.00 tCO2e/ Mn) and Sun Pharma (1.71 tCO2e/ Mn) suggests that the primary differentiator
+                is the timing and scale of renewable energy investments rather than fundamental differences in
+                manufacturing processes or product portfolios. This finding implies that Sun Pharma's current gap is
+                readily closable through accelerated renewable energy procurement, with the technical pathways already
+                demonstrated by Cipla and Dr. Reddy's.
+            </p>
+
+            <div class="chart-wrapper" style="height: 300px;">
+                <canvas id="ghgChart"></canvas>
+                <div class="chart-caption">Figure 1: Comparative GHG Intensity (Scope 1+2)</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PAGE 6: Attributes 2 & 3 (Water & Waste) -->
+    <div class="paper-page">
+        <div class="running-header">
+            <span style="color:var(--primary); font-weight:600;">Comparative Sustainability Analysis</span>
+            <!-- Page Number Removed -->
+        </div>
+        <div class="content-body">
+            <h3 class="subsection-title">Attribute 2: Water Consumption Intensity</h3>
+            <p>
+                The 7.0 KL/ Mn benchmark reflects the water efficiency achievable through comprehensive implementation
+                of Zero Liquid Discharge (ZLD) systems combined with optimized process water management. ZLD technology
+                has become increasingly mandatory for pharmaceutical facilities in India, particularly those located in
+                critically polluted industrial areas designated by the Central Pollution Control Board. The benchmark
+                value represents the observed performance of facilities that have moved beyond basic ZLD compliance to
+                embrace holistic water stewardship, including rainwater harvesting, treated wastewater reuse in cooling
+                towers, and process modifications to reduce aqueous reaction volumes. The selection of 7.0 KL as the
+                threshold acknowledges that certain pharmaceutical unit operations, including aqueous API synthesis,
+                equipment cleaning validation, and humidification systems for sterile manufacturing, have irreducible
+                water requirements even under best available technology scenarios.
+            </p>
+            <p>
+                Dr. Reddy's achievement in meeting the stringent water benchmark stems from a systematic multi-year
+                investment in ZLD infrastructure across its manufacturing network. The implementation of ZLD systems at
+                15 of 23 facilities represents a capital-intensive commitment that typically requires 18-24 months per
+                facility for design, construction, and commissioning. The Low Temperature Evaporator (LTE) technology
+                referenced in the company's BRSR disclosure represents an advanced ZLD approach that minimizes thermal
+                energy consumption compared to conventional multi-effect evaporators, thereby addressing both water and
+                energy footprints simultaneously. The company's success in decoupling production growth from freshwater
+                withdrawal demonstrates that water intensity reduction is achievable even during periods of capacity
+                expansion, contradicting the conventional assumption that manufacturing scale-up necessarily increases
+                environmental intensity.
+            </p>
+            <p>
+                The modest exceedance of the water benchmark by Cipla (7.14 KL/ Mn) and Sun Pharma (7.74 KL/ Mn) should
+                not obscure the substantial progress both companies have made in water efficiency compared to historical
+                pharmaceutical sector baselines. Industry data from the early 2010s suggests that pharmaceutical
+                facilities without ZLD systems typically operated at water intensities of 12-15 KL/ Mn, implying that
+                both companies have achieved approximately 40-50% improvement over the past decade. However, the
+                benchmark exceedance indicates that additional interventions are required to achieve best-in-class
+                status. The specific gap for Cipla (0.14 KL/ Mn excess) and Sun Pharma (0.74 KL/ Mn excess) translates
+                to opportunities for incremental efficiency gains through targeted interventions such as cooling tower
+                cycle optimization, process water recycling in non-critical applications, and extended campaigns between
+                equipment cleaning cycles.
+            </p>
+            <p>
+                Sun Pharma's Water Positivity strategy, achieving 4.56x positive status by recharging more water to
+                aquifers than consumed in operations, represents an important complementary approach to operational
+                water efficiency. Water positivity initiatives, including rainwater harvesting structures, recharge
+                wells, and watershed conservation programs, address community-level water security even when operational
+                intensity remains above benchmark levels. However, this approach should be understood as supplementary
+                rather than substitutional to operational efficiency improvements. The BRSR Core framework's emphasis on
+                consumption intensity metrics reflects regulatory recognition that community water recharge, while
+                valuable for social license to operate, does not eliminate the environmental impacts of industrial water
+                withdrawal from already stressed aquifers. The ideal pathway combines operational efficiency achieving
+                the 7.0 KL benchmark with water positivity programs that generate net positive community impact.
+            </p>
+            <p>
+                The sector-wide challenge in water intensity, with two of three firms exceeding the benchmark, reflects
+                the fundamental chemistry and engineering constraints of pharmaceutical manufacturing rather than
+                management neglect. Pharmaceutical operations require water for purposes that have limited substitution
+                potential: as a reactant in aqueous synthesis pathways, as a heat transfer medium in jacketed reactors
+                where direct contact cooling is necessary, and as a cleaning agent for equipment between production
+                batches to prevent cross-contamination. These technical requirements explain why water intensity
+                improvements have been slower and more capital-intensive than energy efficiency gains, where renewable
+                energy substitution can be achieved through power purchase agreements without fundamental process
+                changes. The pathway to universal achievement of the 7.0 KL benchmark will require not only ZLD
+                technology deployment but also process chemistry innovations that reduce aqueous reaction volumes and
+                cleaning validation protocols that minimize water usage while maintaining GMP compliance.
+            </p>
+
+            <h3 class="subsection-title">Attribute 3: Hazardous Waste Co-processing</h3>
+            <p>
+                The 90% co-processing benchmark operationalizes the BRSR Core's "Embracing Circularity" attribute by
+                measuring the extent to which firms have transitioned from linear "take-make-dispose" models to circular
+                "reduce-reuse-recycle" approaches. In the pharmaceutical context, co-processing specifically refers to
+                the use of high-calorific hazardous waste solvents as alternative fuel in cement kilns, a practice that
+                has gained regulatory legitimacy under India's waste management hierarchy. The Hazardous and Other
+                Wastes (Management and Transboundary Movement) Rules, 2016, explicitly recognize co-processing as a
+                preferred disposal method over landfilling or dedicated incineration, provided that waste meets certain
+                calorific value and hazardous constituent criteria. The 90% threshold represents the point at which a
+                facility has achieved "near-zero landfill" status, with the residual 10% representing waste fractions
+                that are not yet amenable to co-processing under current technology and regulatory constraints.
+            </p>
+            <p>
+                Dr. Reddy's achievement of 99% co-processing represents the pharmaceutical sector's gold standard for
+                waste valorization and provides a replicable model for industry-wide circular economy transition. The
+                company's approach involves systematic waste stream segregation at the point of generation, categorizing
+                wastes by calorific value, halogen content, and heavy metal concentrations to match them with
+                appropriate co-processing partners. High-calorific organic solvents, including acetone, methanol, and
+                toluene residues from API synthesis, are segregated for cement kiln co-processing, where they substitute
+                coal or petroleum coke as alternative fuel. This industrial symbiosis relationship transforms
+                pharmaceutical waste from a disposal liability into a resource for the cement industry, which faces
+                regulatory pressure to reduce its own carbon footprint by substituting fossil fuels with alternative
+                materials. Dr. Reddy's performance suggests that the residual 1% of waste requiring dedicated disposal
+                likely consists of specific pharmaceutical residues or halogenated compounds that cannot meet cement
+                industry acceptance criteria.
+            </p>
+            <p>
+                Cipla's 84% recovery rate, while falling short of the 90% leadership benchmark, still positions the
+                company within the top quartile of global pharmaceutical manufacturers for waste circularity. The 6% gap
+                from benchmark status likely reflects waste composition differences related to Cipla's specific product
+                portfolio, which includes respiratory inhalers containing fluorinated propellants and specialized
+                oncology products with cytotoxic waste streams that may have more stringent disposal requirements.
+                Cipla's Plastic Neutrality initiative, achieving 100% collection of post-consumer pharmaceutical
+                packaging waste, represents an important expansion of circularity beyond manufacturing waste to
+                encompass product lifecycle impacts. This initiative addresses a critical gap in pharmaceutical
+                sustainability, as blister packs, inhaler devices, and medicine bottles represent a significant
+                post-consumer waste stream that typically does not enter formal recycling systems due to contamination
+                concerns.
+            </p>
+            <p>
+                The substantial performance variation between Dr. Reddy's (99%) and Cipla (84%) in waste co-processing
+                rates suggests that achieving near-universal recovery requires both technical infrastructure and
+                strategic partnerships with waste recovery industries. Dr. Reddy's likely benefits from established
+                long-term contracts with cement manufacturers in Andhra Pradesh and Telangana, ensuring consistent
+                off-take of hazardous solvent waste even during periods of fluctuating demand. Cipla's lower recovery
+                rate may partly reflect geographic constraints, as some manufacturing facilities may be located at
+                significant distances from cement plants with co-processing authorization, making transportation
+                logistics and costs prohibitive for certain waste volumes. The pathway to sector-wide achievement of
+                90%+ recovery rates will require expansion of authorized co-processing capacity in the cement industry
+                and potentially development of alternative recovery pathways for waste fractions not suitable for cement
+                kilns.
+            </p>
+            <p>
+                Sun Pharma's waste disclosure structure in the reviewed BRSR reports does not provide sufficient
+                granularity to calculate a directly comparable co-processing rate using the same methodology applied to
+                Dr. Reddy's and Cipla. The company's BRSR disclosure categorizes waste by disposal method but does not
+                explicitly break out "co-processing" as a distinct category separate from "incineration with energy
+                recovery." This disclosure gap highlights a broader challenge with the current BRSR framework, where
+                companies retain significant discretion in how they categorize and report waste management practices.
+                Standardized definitions and reporting taxonomies for waste recovery pathways would enhance
+                comparability and prevent potential greenwashing through creative categorization. For Sun Pharma to
+                enable meaningful benchmarking on this parameter, future BRSR disclosures should explicitly quantify the
+                tonnage of hazardous waste sent to cement kilns for co-processing versus other disposal or recovery
+                methods.
+            </p>
+        </div>
+    </div>
+
+    <!-- PAGE 7: Advanced KPIs (New Section) -->
+    <div class="paper-page">
+        <div class="running-header">
+            <span style="color:var(--primary); font-weight:600;">Comparative Sustainability Analysis</span>
+            <!-- Page Number Removed -->
+        </div>
+        <div class="content-body">
+            <div class="section-title mt-0">4. Advanced Environmental KPIs</div>
+            <p class="mb-6">The following advanced performance indicators are proposed to deepen the environmental
+                analysis, shifting focus from compliance to operational excellence and circularity.</p>
+
+            <h3 class="subsection-title">A. Resource Efficiency & Circularity</h3>
+            <p>Material efficiency directly correlates with cost efficiency and competitiveness. The following metrics
+                isolate operational waste at the source.</p>
+
+            <div class="kpi-grid">
+                <!-- KPI 1 -->
+                <div class="kpi-card">
+                    <div class="kpi-title">Raw Material Intensity</div>
+                    <div class="kpi-meta">Metric: kg raw material / ₹ Mn revenue</div>
+                    <p class="text-sm text-gray-700">Distinguishes efficient manufacturing from wasteful processes. API
+                        synthesis typically requires 5-50x more raw materials than final product weight, making this a
+                        critical efficiency indicator.</p>
+                </div>
+
+                <!-- KPI 2 -->
+                <div class="kpi-card">
+                    <div class="kpi-title">Solvent Recovery Rate</div>
+                    <div class="kpi-meta">Formula: (Recycled solvents / Total solvents used) × 100</div>
+                    <p class="text-sm text-gray-700"><strong>Benchmark: >80% for leadership.</strong> Solvents
+                        constitute 80-90% of pharmaceutical waste by volume. High recovery rates indicate mature
+                        circularity systems.</p>
+                </div>
+
+                <!-- KPI 3 -->
+                <div class="kpi-card">
+                    <div class="kpi-title">API Yield Rate</div>
+                    <div class="kpi-meta">Target Range: 40-70% for complex synthesis</div>
+                    <p class="text-sm text-gray-700">Higher yield indicates less waste, lower energy consumption, and
+                        reduced raw material usage, serving as a proxy for process chemistry efficiency.</p>
+                </div>
+
+                <!-- KPI 4 -->
+                <div class="kpi-card">
+                    <div class="kpi-title">Packaging Material Intensity</div>
+                    <div class="kpi-meta">Metric: kg packaging / kg product</div>
+                    <p class="text-sm text-gray-700">Critical for circularity beyond manufacturing. Covers primary
+                        (blister), secondary (carton), and tertiary (shipper) packaging layers.</p>
+                </div>
+
+                <!-- KPI 5 -->
+                <div class="kpi-card">
+                    <div class="kpi-title">Hazardous vs. Non-Hazardous Waste Ratio</div>
+                    <div class="kpi-meta">Goal: Minimize Ratio</div>
+                    <p class="text-sm text-gray-700">A lower ratio indicates effective waste segregation at source,
+                        ensuring non-hazardous materials are not contaminated and sent for costly hazardous treatment.
+                    </p>
+                </div>
+            </div>
+
+            <h3 class="subsection-title">B. Water Stewardship - Deeper Metrics</h3>
+            <p>Water availability is the primary constraint for pharmaceutical expansion in India. These metrics go
+                beyond consumption to assess resilience and impact.</p>
+
+            <div class="kpi-grid">
+                <!-- KPI 6 -->
+                <div class="kpi-card">
+                    <div class="kpi-title">Water Recycling Rate</div>
+                    <div class="kpi-meta">Formula: (Recycled water / Total water withdrawn) × 100</div>
+                    <p class="text-sm text-gray-700"><strong>Benchmark: >95% for ZLD facilities.</strong> Measures the
+                        effectiveness of closed-loop water systems.</p>
+                </div>
+
+                <!-- KPI 7 -->
+                <div class="kpi-card">
+                    <div class="kpi-title">Freshwater Dependency Ratio</div>
+                    <div class="kpi-meta">Scope: % operations in high water-stress areas</div>
+                    <p class="text-sm text-gray-700">Assessed using WRI Aqueduct data overlays. High dependency in
+                        stressed zones represents significant operational risk.</p>
+                </div>
+
+                <!-- KPI 8 -->
+                <div class="kpi-card">
+                    <div class="kpi-title">Water Discharge Quality (COD & BOD)</div>
+                    <div class="kpi-meta">Metric: mg/L</div>
+                    <p class="text-sm text-gray-700">Compare Chemical Oxygen Demand (COD) and Biological Oxygen Demand
+                        (BOD) against CPCB standards to assess community impact.</p>
+                </div>
+
+                <!-- KPI 9 -->
+                <div class="kpi-card">
+                    <div class="kpi-title">Specific Water Consumption</div>
+                    <div class="kpi-meta">API: 50-100 KL/ton | Formulations: 5-20 KL/ton</div>
+                    <p class="text-sm text-gray-700">Product-specific intensity data enables targeted interventions
+                        where consumption is highest.</p>
+                </div>
+            </div>
+
+            <h3 class="subsection-title">C. Supply Chain & Future-Ready Metrics</h3>
+            <p>Extending beyond the factory gate, these KPIs address Scope 3 emissions and safety culture, critical for
+                long-term resilience.</p>
+
+            <div class="kpi-grid">
+                <!-- KPI 10 -->
+                <div class="kpi-card">
+                    <div class="kpi-title">Green Procurement Ratio</div>
+                    <div class="kpi-meta">Metric: % Spend on ESG-Audited Suppliers</div>
+                    <p class="text-sm text-gray-700">Tracks the integration of sustainability criteria into procurement.
+                        Essential for managing Scope 3 risks given that supply chain often accounts for >70% of pharma
+                        footprint.</p>
+                </div>
+
+                <!-- KPI 11 -->
+                <div class="kpi-card">
+                    <div class="kpi-title">R&D Sustainability Spend</div>
+                    <div class="kpi-meta">Metric: % of R&D Budget</div>
+                    <p class="text-sm text-gray-700">Investment in Green Chemistry and continuous flow processing
+                        technologies to design out waste and hazards at the molecule development stage.</p>
+                </div>
+
+                <!-- KPI 12 -->
+                <div class="kpi-card">
+                    <div class="kpi-title">Lost Time Injury Frequency Rate (LTIFR)</div>
+                    <div class="kpi-meta">Benchmark: < 0.1 per million hours</div>
+                            <p class="text-sm text-gray-700">A key safety performance indicator. Low LTIFR reflects
+                                robust operational controls and safety culture, minimizing disruptions and liabilities.
+                            </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PAGE 8: Comparative Analysis -->
+        <div class="paper-page">
+            <div class="running-header">
+                <span style="color:var(--primary); font-weight:600;">Comparative Sustainability Analysis</span>
+                <!-- Page Number Removed -->
+            </div>
+            <div class="content-body">
+                <h3 class="subsection-title">Attribute 4: Diversity (Brief Overview)</h3>
+                <p><strong>Insight:</strong> A systemic weakness across the sector. With female participation between
+                    13-19%, all firms trail the global pharma benchmark of 45%. Dr. Reddy's leads marginally (19.8%),
+                    but
+                    the "Pink Shift" gap in manufacturing remains a critical challenge.</p>
+
+                <div class="section-title">5. Comparative Analysis</div>
+                <p>
+                    Synthesizing the data across BRSR Core attributes reveals distinct strategic profiles for each
+                    entity.
+                    The comparative analysis utilizes a weighted scoring model where Environmental performance (E)
+                    carries
+                    40%, Social (S) 30%, and Governance (G) 30%.
+                </p>
+
+                <!-- Comparative Scorecard -->
+                <h4 class="font-bold text-sm mb-2 mt-4 text-center text-[var(--primary)] uppercase tracking-wide">Table
+                    5.1: The ESG Scorecard</h4>
+                <table style="text-align: center;">
+                    <thead>
+                        <tr>
+                            <th style="text-align:left;">Parameter</th>
+                            <th style="background:#E31837;">Dr. Reddy's</th>
+                            <th style="background:#00A3E0;">Cipla</th>
+                            <th style="background:#FF6B35;">Sun Pharma</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="font-semibold text-left">Decarbonization</td>
+                            <td><span class="text-[var(--secondary)] font-bold">Leader (48% RE)</span></td>
+                            <td>Laggard</td>
+                            <td>Contender</td>
+                        </tr>
+                        <tr>
+                            <td class="font-semibold text-left">Water Security</td>
+                            <td>Contender (ZLD)</td>
+                            <td>Contender</td>
+                            <td><span class="text-[var(--secondary)] font-bold">Leader (4.56x)</span></td>
+                        </tr>
+                        <tr>
+                            <td class="font-semibold text-left">Circular Economy</td>
+                            <td><span class="text-[var(--secondary)] font-bold">Leader (99% Rec)</span></td>
+                            <td>Leader (Plastic)</td>
+                            <td>Contender</td>
+                        </tr>
+                        <tr>
+                            <td class="font-semibold text-left">Diversity (DEI)</td>
+                            <td><span class="text-[var(--secondary)] font-bold">Marginal Lead</span></td>
+                            <td>Laggard</td>
+                            <td>Laggard</td>
+                        </tr>
+                        <tr>
+                            <td class="font-semibold text-left">Overall Rating</td>
+                            <td><strong>A+</strong></td>
+                            <td><strong>A-</strong></td>
+                            <td><strong>A</strong></td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="chart-wrapper">
+                    <div id="radarChart" style="width:100%;height:350px;"></div>
+                    <div class="chart-caption">Figure 2: Composite Performance Radar</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PAGE 9: Strategic Recommendations -->
+        <div class="paper-page">
+            <div class="running-header">
+                <span style="color:var(--primary); font-weight:600;">Comparative Sustainability Analysis</span>
+                <!-- Page Number Removed -->
+            </div>
+            <div class="content-body">
+                <div class="section-title mt-0">6. Strategic Recommendations</div>
+                <p>These recommendations are structured to address the specific performance gaps identified through the
+                    BRSR Core attribute benchmarking while recognizing the distinct operational contexts and strategic
+                    priorities of each firm. The recommendations are designed to be actionable within a 3-5 year
+                    implementation horizon, acknowledging the capital intensity and technical complexity of
+                    environmental infrastructure investments in pharmaceutical manufacturing. Each recommendation is
+                    explicitly linked to the BRSR Core attributes analyzed in this study, ensuring alignment between
+                    performance improvement interventions and regulatory reporting expectations. Based on the
+                    quantitative gaps identified, the following prioritized roadmap is proposed:</p>
+
+                <div class="mb-6 p-4 bg-gray-50 rounded-lg border border-gray-200">
+                    <ol class="list-decimal pl-5 space-y-3 text-sm">
+                        <li><strong>Accelerate Renewable PPAs:</strong> Cipla and Sun Pharma must aggressively pursue
+                            Open Access Solar Power Purchase Agreements to bridge the 30% gap with Dr. Reddy's.</li>
+                        <li><strong>Implement "Pink Shifts":</strong> Create all-women manufacturing shifts supported by
+                            safe transport and crèches to break the 20% diversity ceiling.</li>
+                        <li><strong>Scope 3 Audit Mechanism:</strong> Establish a "Green Vendor" audit program. Supply
+                            chain emissions often exceed 70% of the total footprint but are currently under-reported.
+                        </li>
+                        <li><strong>Green Chemistry Integration:</strong> Invest in R&D for flow chemistry and
+                            biocatalysis to reduce solvent intensity at the API design stage itself.</li>
+                        <li><strong>Zero Liquid Discharge (ZLD) Scaling:</strong> Sun Pharma should adopt Dr. Reddy's
+                            ZLD technology to complement its watershed programs for holistic water security.</li>
+                        <li><strong>Packaging Circularity:</strong> Extend EPR success to "Design for Recyclability"
+                            (monomaterial blisters) to reduce downstream waste.</li>
+                        <li><strong>MSME Supplier Upskilling:</strong> Launch a dedicated ESG capacity-building cohort
+                            for Tier-2 suppliers to mitigate Scope 3 risks.</li>
+                        <li><strong>Digital ESG Governance:</strong> Implement real-time IoT-based emission monitoring
+                            to move from annual reporting to real-time carbon management.</li>
+                    </ol>
+                </div>
+
+                <p>
+                    The implementation pathway for Sun Pharma's renewable energy transition should prioritize Open
+                    Access Power Purchase Agreements (PPAs) rather than captive solar installations in the near term,
+                    given the speed of deployment and lower capital requirements. Open Access mechanisms, governed by
+                    state electricity regulatory commissions, allow large industrial consumers to purchase renewable
+                    power from third-party generators while using the state grid for transmission. This model enables
+                    Sun Pharma to secure renewable energy for facilities where on-site installation may be constrained
+                    by roof space, land availability, or structural limitations of legacy buildings. A 20% transition of
+                    current grid consumption to renewable sources would reduce GHG intensity by approximately 0.2-0.25
+                    tCO2e/ Mn, bringing Sun Pharma below the 1.5 threshold. This intervention would yield additional
+                    co-benefits including reduced exposure to volatile grid tariffs and enhanced climate resilience
+                    scoring from ESG rating agencies.
+                </p>
+                <p>
+                    The water efficiency retrofit interventions recommended for Cipla and Sun Pharma should be sequenced
+                    based on return-on-investment analysis, prioritizing facilities with the highest water intensity and
+                    those located in regions facing regulatory pressure for ZLD compliance. Cooling tower optimization
+                    represents the lowest-hanging fruit, as increasing cycles of concentration from typical levels of
+                    3-4 cycles to optimized levels of 6-8 cycles can reduce makeup water requirements by 30-40% with
+                    minimal capital investment. Membrane-based recycling systems, including ultrafiltration and reverse
+                    osmosis, enable treated wastewater reuse in applications that do not require potable quality water,
+                    such as cooling tower makeup, garden irrigation, and certain industrial processes. For facilities
+                    already equipped with ZLD systems but still exceeding intensity benchmarks, the focus should shift
+                    to process water reduction through chemistry modifications, including solvent substitution away from
+                    aqueous reaction pathways and implementation of closed-loop solvent recycling systems.
+                </p>
+                <p>
+                    The sector-wide "Zero Landfill" goal requires collective action beyond individual company
+                    initiatives, including advocacy for expansion of authorized co-processing capacity in the cement
+                    industry and development of alternative recovery pathways for waste fractions not suitable for
+                    cement kilns. The pharmaceutical industry associations, including the Indian Pharmaceutical Alliance
+                    and the Bulk Drug Manufacturers Association, should engage with the Cement Manufacturers'
+                    Association to establish standardized acceptance criteria, pricing mechanisms, and quality protocols
+                    for pharmaceutical waste co-processing. This industrial symbiosis model benefits both sectors:
+                    pharmaceuticals achieve circular economy targets while cement manufacturers substitute fossil fuels
+                    and reduce their Scope 1 emissions. Additional recovery pathways should be explored for specialty
+                    waste streams, including precious metal recovery from catalysts, solvent distillation for reuse, and
+                    biogas generation from organic residues where technically feasible.
+                </p>
+                <p>
+                    The extension of environmental performance metrics to Scope 3 emissions and supply chain impacts
+                    represents the next frontier of pharmaceutical sustainability reporting. While the current BRSR Core
+                    framework focuses primarily on Scope 1 and Scope 2 emissions, the pharmaceutical value chain's
+                    environmental footprint is heavily concentrated in upstream activities, including API sourcing,
+                    packaging materials, and transportation. Companies should begin pilot programs requiring their top
+                    20-30 suppliers by procurement value to report GHG and water intensity using the same metrics
+                    applied to their own operations. This supplier engagement should be incentivized through procurement
+                    scorecards that integrate sustainability performance alongside traditional metrics of quality, cost,
+                    and delivery reliability. Over time, sustainability performance should constitute 10-15% of the
+                    total supplier evaluation score, creating market-based incentives for supply chain decarbonization.
+                </p>
+                <p>
+                    The Scope 3 integration recommendation requires careful attention to data quality and verification
+                    challenges, as suppliers particularly smaller Tier-2 and Tier-3 firms-may lack the technical
+                    capacity to measure and report environmental metrics accurately. Pharmaceutical companies should
+                    consider providing technical assistance to key suppliers, including access to emissions calculation
+                    tools, training on BRSR disclosure requirements, and potentially co-investment in energy efficiency
+                    or renewable energy projects that reduce both supplier emissions and input costs. This collaborative
+                    approach aligns with the BRSR Core's emphasis on value chain responsibility while recognizing the
+                    practical constraints facing smaller firms in India's pharmaceutical supply ecosystem.
+                </p>
+            </div>
+        </div>
+
+        <!-- PAGE 10: Recommendations (contd) & Conclusion Start -->
+        <div class="paper-page">
+            <div class="running-header">
+                <span style="color:var(--primary); font-weight:600;">Comparative Sustainability Analysis</span>
+                <!-- Page Number Removed -->
+            </div>
+            <div class="content-body">
+                <p>
+                    A fifth critical recommendation, not specific to any single firm, involves enhancing disclosure
+                    quality and granularity in future BRSR reports to enable more robust inter-firm comparison. The
+                    current analysis encountered several data gaps and inconsistencies that limited comparability,
+                    including varying definitions of waste categories, inconsistent boundaries for water consumption
+                    reporting, and temporal misalignment in reporting periods. Companies should adopt the following
+                    disclosure best practices: (1) clearly define system boundaries and calculation methodologies in
+                    footnotes, (2) provide multi-year trend data to enable longitudinal analysis, (3) disaggregate
+                    intensity metrics by major facility or business segment where material differences exist, and (4)
+                    obtain limited assurance from third-party auditors for BRSR Core indicators to enhance credibility.
+                    These disclosure improvements would transform the BRSR framework from a compliance exercise into a
+                    genuine performance management and stakeholder communication tool.
+                </p>
+                <p>
+                    Beyond facility-level interventions, companies should institutionalize environmental performance
+                    through governance mechanisms that embed sustainability into core business decision-making. This
+                    includes establishing board-level sustainability committees with explicit oversight of BRSR Core
+                    performance targets, linking executive compensation to achievement of GHG and water intensity
+                    reduction milestones, and integrating sustainability metrics into capital allocation decisions for
+                    manufacturing capacity expansion. Dr. Reddy's success in achieving leadership performance across
+                    multiple parameters likely reflects such institutional embedding, where sustainability is treated as
+                    a strategic imperative rather than a compliance function. Replicating this governance model across
+                    the sector would accelerate progress toward universal achievement of the benchmarks identified in
+                    this study.
+                </p>
+                <p>
+                    Investor engagement represents another critical lever for driving sustainability performance
+                    improvements across the pharmaceutical sector. Institutional investors, particularly ESG-focused
+                    funds and sovereign wealth funds, increasingly incorporate BRSR Core performance into their
+                    investment screening and portfolio construction processes. Companies that achieve leadership status
+                    across environmental parameters can expect valuation premiums through lower cost of capital and
+                    preferential allocation from ESG investors. Conversely, firms with persistent underperformance face
+                    risks of exclusion from major indices and divestment by climate-conscious investors. This
+                    market-based accountability mechanism complements regulatory requirements and provides additional
+                    motivation for companies to close performance gaps identified in this analysis.
+                </p>
+                <p>
+                    The recommendations must also acknowledge the potential for unintended consequences and
+                    implementation trade-offs. For example, aggressive renewable energy adoption may create grid
+                    stability challenges in regions with high renewable penetration and limited storage capacity,
+                    requiring pharmaceutical facilities to maintain backup diesel generators that increase emissions
+                    during grid disruptions. Similarly, ZLD technology implementation, while achieving zero liquid
+                    discharge, generates solid waste concentrates that require careful management to avoid shifting
+                    environmental burdens from water to land. These complexities underscore the need for systems
+                    thinking in sustainability strategy, where interventions are evaluated for their net environmental
+                    impact across multiple dimensions rather than optimized for a single parameter.
+                </p>
+
+                <!-- Recommendations Chart -->
+                <div class="chart-wrapper">
+                    <canvas id="strategyChart" height="250"></canvas>
+                    <div class="chart-caption">Figure 3: Strategic Prioritization Matrix (Impact vs. Feasibility)</div>
+                </div>
+
+                <div class="section-title">7. Conclusion</div>
+                <p>
+                    The comparative analysis confirms that sustainability in the Indian pharmaceutical sector is
+                    transitioning from a compliance checklist to a competitive differentiator. <strong>Dr. Reddy's
+                        Laboratories</strong> has established itself as the current benchmark, demonstrating that
+                    aggressive decarbonization is compatible with robust financial growth. However, <strong>Sun
+                        Pharma's</strong> leadership in water stewardship highlights that innovation is distributed
+                    across the sector.
+                </p>
+                <p>
+                    The study reveals a distinct "Sustainability Frontier" characterized by GHG intensity below 1.0
+                    tCO2e/Mn, water intensity approaching 7.0 KL/Mn, and waste recovery rates exceeding 99%. These
+                    benchmarks are not theoretical but demonstrated realities within the Indian context, challenging the
+                    narrative that environmental performance compromises industrial competitiveness. The divergence
+                    between leaders and laggards is driven primarily by strategic foresight—specifically early
+                    investments in renewable infrastructure and circularity—rather than fundamental technical
+                    constraints.
+                </p>
+                <p>
+                    Looking forward, the sector must pivot towards addressing Scope 3 emissions and social equity. With
+                    supply chain impacts accounting for the majority of the total footprint, the next wave of leadership
+                    will be defined by "Green Vendor" partnerships and inclusive manufacturing practices. Achieving
+                    universal compliance with the benchmarks identified in this report over the next 3-5 years will
+                    require a concerted effort from corporate boards, regulators, and investors to institutionalize
+                    sustainability as a core driver of long-term value creation.
+                </p>
+
+                <div class="mt-12 border-t pt-6 text-sm text-gray-600">
+                    <h4 class="font-bold mb-2">AI Usage Declaration</h4>
+                    <p class="italic">
+                        I declare that I used generative AI tools only for seeking general clarification, understanding
+                        concepts, and resolving basic technical or formatting-related questions during the preparation
+                        of
+                        this assignment. The content, analysis, interpretations, and conclusions presented are entirely
+                        my
+                        own work. AI tools were not used to generate substantive portions of the assignment.
+                    </p>
+                </div>
+
+                <div class="section-title">8. References</div>
+                <div class="text-sm space-y-3">
+                    <p class="pl-4 -indent-4">Access to Medicine Foundation. (n.d.). <em>Access to Medicine Index</em>.
+                        <a href="https://accesstomedicinefoundation.org/"
+                            class="text-blue-600">https://accesstomedicinefoundation.org/</a></p>
+                    <p class="pl-4 -indent-4">CDP. (n.d.). <em>CDP Disclosure Insight Action</em>. <a
+                            href="https://www.cdp.net/" class="text-blue-600">https://www.cdp.net/</a></p>
+                    <p class="pl-4 -indent-4">Global Reporting Initiative. (n.d.). <em>GRI Standards</em>. <a
+                            href="https://www.globalreporting.org/standards/"
+                            class="text-blue-600">https://www.globalreporting.org/standards/</a></p>
+                    <p class="pl-4 -indent-4">Ministry of MSME. (n.d.). <em>Ministry of Micro, Small & Medium
+                            Enterprises</em>. <a href="https://msme.gov.in/"
+                            class="text-blue-600">https://msme.gov.in/</a>
+                    </p>
+                    <p class="pl-4 -indent-4">NITI Aayog. (n.d.). <em>SDG India Index</em>. <a
+                            href="https://www.niti.gov.in/" class="text-blue-600">https://www.niti.gov.in/</a></p>
+                    <p class="pl-4 -indent-4">Pharmaceutical Supply Chain Initiative. (n.d.). <em>PSCI</em>. <a
+                            href="https://pscinitiative.org/" class="text-blue-600">https://pscinitiative.org/</a></p>
+                    <p class="pl-4 -indent-4">SEBI. (2021). <em>BRSR Guidelines</em>. <a href="https://www.sebi.gov.in/"
+                            class="text-blue-600">https://www.sebi.gov.in/</a></p>
+                    <p class="pl-4 -indent-4">UNFCCC. (n.d.). <em>India's NDCs</em>. <a href="https://unfccc.int/NDCREG"
+                            class="text-blue-600">https://unfccc.int/NDCREG</a></p>
+                    <p class="pl-4 -indent-4">UN Global Compact. (n.d.). <em>Ten Principles</em>. <a
+                            href="https://www.unglobalcompact.org/"
+                            class="text-blue-600">https://www.unglobalcompact.org/</a></p>
+                    <p class="pl-4 -indent-4">Dr. Reddy's Laboratories. (2024). <em>Integrated Annual Report
+                            2023-24</em>.
+                    </p>
+                    <p class="pl-4 -indent-4">Cipla Limited. (2022). <em>Annual Report 2021-22</em>.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- JAVASCRIPT FOR CHARTS -->
+        <script>
+            Chart.register(ChartDataLabels);
+            Chart.defaults.font.family = "'Inter', sans-serif";
+            Chart.defaults.color = '#374151';
+
+            const colors = {
+                drReddy: '#E31837',
+                cipla: '#00A3E0',
+                sun: '#FF6B35',
+                bench: '#00C853'
+            };
+
+            // 1. GHG Chart
+            new Chart(document.getElementById('ghgChart'), {
+                type: 'bar',
+                data: {
+                    labels: ["Dr. Reddy's", 'Sun Pharma', 'Cipla'],
+                    datasets: [{
+                        label: 'Emission Intensity (tCO2e / ₹ Mn)',
+                        data: [1.10, 1.41, 1.43],
+                        backgroundColor: [colors.drReddy, colors.sun, colors.cipla],
+                        barPercentage: 0.6
+                    }]
+                },
+                options: {
+                    plugins: { legend: { display: false }, datalabels: { anchor: 'end', align: 'top' } },
+                    scales: { y: { beginAtZero: true, title: { display: true, text: 'tCO2e / ₹ Mn' } } }
+                }
+            });
+
+            // 2. Radar Chart (Plotly)
+            const radarData = [
+                {
+                    type: 'scatterpolar',
+                    r: [95, 90, 75, 85, 95], // Dr Reddy
+                    theta: ['GHG', 'Energy', 'Water', 'Diversity', 'Circular'],
+                    fill: 'toself',
+                    name: "Dr. Reddy's",
+                    line: { color: colors.drReddy },
+                    marker: { color: colors.drReddy }
+                },
+                {
+                    type: 'scatterpolar',
+                    r: [70, 40, 75, 70, 85], // Cipla
+                    theta: ['GHG', 'Energy', 'Water', 'Diversity', 'Circular'],
+                    fill: 'toself',
+                    name: 'Cipla',
+                    line: { color: colors.cipla },
+                    marker: { color: colors.cipla }
+                },
+                {
+                    type: 'scatterpolar',
+                    r: [80, 50, 95, 60, 75], // Sun Pharma
+                    theta: ['GHG', 'Energy', 'Water', 'Diversity', 'Circular'],
+                    fill: 'toself',
+                    name: 'Sun Pharma',
+                    line: { color: colors.sun },
+                    marker: { color: colors.sun }
+                }
+            ];
+            Plotly.newPlot('radarChart', radarData, {
+                polar: { radialaxis: { visible: true, range: [0, 100] } },
+                showlegend: true,
+                margin: { t: 20, b: 20, l: 30, r: 30 }
+            });
+
+            // 3. Strategy Chart (Bubble/Scatter)
+            new Chart(document.getElementById('strategyChart'), {
+                type: 'bubble',
+                data: {
+                    datasets: [
+                        { label: 'Renewable PPA', data: [{ x: 9, y: 9, r: 15 }], backgroundColor: colors.drReddy },
+                        { label: 'Pink Shifts', data: [{ x: 8, y: 7, r: 12 }], backgroundColor: colors.cipla },
+                        { label: 'Scope 3 Audit', data: [{ x: 9, y: 6, r: 14 }], backgroundColor: colors.sun },
+                        { label: 'Green Chem', data: [{ x: 7, y: 5, r: 10 }], backgroundColor: '#607D8B' },
+                        { label: 'ZLD Scaling', data: [{ x: 6, y: 8, r: 10 }], backgroundColor: '#607D8B' },
+                        { label: 'Digital ESG', data: [{ x: 5, y: 6, r: 8 }], backgroundColor: '#607D8B' }
+                    ]
+                },
+                options: {
+                    plugins: {
+                        legend: { position: 'bottom' },
+                        title: { display: true, text: 'Strategic Impact (X) vs. Implementation Feasibility (Y)' }
+                    },
+                    scales: {
+                        x: { title: { display: true, text: 'ESG Impact (Low to High)' }, min: 4, max: 10 },
+                        y: { title: { display: true, text: 'Feasibility (Low to High)' }, min: 4, max: 10 }
+                    }
+                }
+            });
+        </script>
+</body>
+
+</html>
